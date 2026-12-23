@@ -43,3 +43,29 @@ Follow the repository contribution guide, code of conduct, governance, and secur
 examples runnable and fixtures free of real credentials or production records. Report exact local
 checks and versions; do not infer hosted CI, provider compatibility, or production readiness from
 this package's protocol checks alone.
+
+## Release readiness
+
+Before publishing, align the alpha version and supported CPython 3.11–3.14 range in `pyproject.toml`,
+`CHANGELOG.md`, and release notes. Inspect the wheel and source distribution for the capability
+protocol, license, typing marker, and Orbit Data dependency metadata. Keep vendor drivers and
+provider SDKs outside this package.
+
+Review every `NoSQLDatabase` contract change against each provider consumer, including adapters
+outside Python that implement the published service contract. Confirm the synchronous repository
+factory performs no network I/O; readiness checks and connection setup remain explicit provider
+operations. Preserve entity/key constraints, `orbit-data` CRUD semantics, bounded one-shot
+`list(limit=...)` behavior, and repository validity only while its database is open. Successful
+close remains idempotent, concurrent callers share cleanup, and caller cancellation propagates
+after owned cleanup finishes.
+
+Keep unsupported cross-provider guarantees out of the capability: transaction support, secondary
+indexes, query language, consistent ordering, collection semantics, and serialization details remain
+provider-owned. When an API or lifecycle change is observable, include migration notes for every
+affected adapter and update their conformance evidence.
+
+Separate structural protocol tests and hosted CI from concrete-provider behavior. A provider release
+check should identify service/driver versions and verify input validation, serialization/key
+representation, CRUD semantics, resource ownership/close, network readiness, and any transaction or
+index behavior it advertises. A NoSQL protocol check cannot establish those guarantees or
+production topology; state unverified adapters explicitly.
