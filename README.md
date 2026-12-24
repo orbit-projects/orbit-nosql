@@ -36,7 +36,8 @@ propagated after owned resource cleanup finishes. Repositories created from a da
 only while that database resource remains open.
 
 ```bash
-pip install orbit-data orbit-nosql orbit-nosql-mongo
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-data -e ./orbit-nosql -e ./orbit-nosql-mongo
 ```
 
 This package is in alpha and its API is not stable. It declares support for Python 3.11 through
