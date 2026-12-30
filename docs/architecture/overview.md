@@ -77,11 +77,7 @@ collection creation policy, secondary-index behavior, pagination guarantees, or 
 this interface. If an application needs one of those features, use a provider-specific API or an
 additional capability whose contract defines it. Record any loss of portability at the call site.
 
-## Source layout and compatibility
+## Compatibility
 
-- `src/orbit_nosql/contracts.py`: `NoSQLDatabase` structural protocol.
-- `src/orbit_nosql/__init__.py`: stable import surface for this alpha version.
-
-The project declares Python `>=3.11,<3.15`, Pydantic `>=2.8,<3`, and `orbit-data>=0.1.0a1,<0.2`.
-Its API is in alpha and can change before a stable release. See `pyproject.toml` for the
-authoritative dependency and version declarations.
+The package supports Python `>=3.11,<3.15` and Pydantic 2.x. Its API can change before a stable
+release.
